@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Lua 🌙</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    background: black;
+    color: white;
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* ESTRELAS */
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: brilho 2s infinite alternate;
+  }
+
+  @keyframes brilho {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+  }
+
+  /* LUA (inicialmente escondida) */
+  .lua-bg {
+    position: absolute;
+    top: 10%;
+    right: 8%;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, #d1d5db 40%, #9ca3af 70%, #6b7280);
+    box-shadow:
+      0 0 60px rgba(255,255,255,0.5),
+      inset -10px -10px 30px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 1s ease;
+    z-index: 1;
+  }
+
+  .lua-bg.aparecer {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+
+  .lua-bg.ativa {
+    transform: scale(1.2);
+    box-shadow:
+      0 0 120px rgba(255,255,255,0.9),
+      0 0 200px rgba(255,255,255,0.5);
+  }
+
+  .lua {
+    color: #ec4899;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { text-shadow: 0 0 5px #ec4899; }
+    50% { text-shadow: 0 0 20px #ec4899; }
+    100% { text-shadow: 0 0 5px #ec4899; }
+  }
+
+  button {
+    padding: 15px 25px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ec4899;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  .whatsapp {
+    background: #25D366;
+  }
+
+  @keyframes subir {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-200px); opacity: 0; }
+  }
+
+  #constelacao {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="lua-bg" id="lua"></div>
+<canvas id="constelacao"></canvas>
+
+<div class="container">
+  <h1 id="texto">
+    <span class="lua">Lua</span>... encontrei algo que pode te interessar 👀
+  </h1>
+
+  <button onclick="proximo()" id="btnPrincipal">Descobrir</button>
+
+  <div id="botoes" style="display:none;">
+    <button onclick="aceitou()">Sim</button>
+    <button onclick="aceitou()">Com certeza</button>
+  </div>
+
+  <div id="whatsappBtn" style="display:none;">
+    <a id="linkZap" target="_blank">
+      <button class="whatsapp">Confirmar no WhatsApp 💬</button>
+    </a>
+  </div>
+</div>
+
+<script>
+let etapa = 0;
+
+/* Fade */
+document.body.style.opacity = 0;
+window.onload = () => {
+  document.body.style.transition = "opacity 2s";
+  document.body.style.opacity = 1;
+};
+
+/* Estrelas */
+for (let i = 0; i < 120; i++) {
+  let star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.opacity = Math.random();
+  star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.getElementById("stars").appendChild(star);
+}
+
+function proximo() {
+  etapa++;
+
+  if (etapa == 1) {
+    document.getElementById("texto").innerHTML =
+      "Entre bilhões de pessoas... você apareceu aqui por um motivo, <span class='lua'>Lua</span>.";
+  } 
+  else if (etapa == 2) {
+    document.getElementById("texto").innerHTML =
+      "Ok, sem suspense... <span class='lua'>Lua</span>, você aceita sair comigo?";
+    document.getElementById("btnPrincipal").style.display = "none";
+    document.getElementById("botoes").style.display = "block";
+  }
+}
+
+function aceitou() {
+
+  /* LUA APARECE */
+  let lua = document.getElementById("lua");
+  lua.classList.add("aparecer");
+
+  setTimeout(() => {
+    lua.classList.add("ativa");
+    setTimeout(() => lua.classList.remove("ativa"), 600);
+  }, 400);
+
+  /* CORAÇÕES */
+  for (let i = 0; i < 15; i++) {
+    let heart = document.createElement("div");
+    heart.innerText = "💖";
+    heart.style.position = "absolute";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.bottom = "0";
+    heart.style.animation = "subir 2s ease-out forwards";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+
+  document.getElementById("texto").innerHTML =
+    "Perfeito... <span class='lua'>Lua</span>.<br>Podemos nos encontrar nessa sexta-feira, 18h?<br><br>E prometo que essa vai ser só a primeira de várias vezes que vou querer te ver.";
+
+  document.getElementById("botoes").style.display = "none";
+
+  let numero = "5561983379310";
+  let mensagem = encodeURIComponent(
+    "Oi... não tinha como dizer não pra você 😌 sexta às 18h tá perfeito 💖"
+  );
+
+  document.getElementById("linkZap").href =
+    "https://wa.me/" + numero + "?text=" + mensagem;
+
+  document.getElementById("whatsappBtn").style.display = "block";
+
+  setTimeout(() => {
+    desenharConstelacao();
+  }, 800);
+}
+
+/* CONSTELAÇÃO */
+function desenharConstelacao() {
+  const canvas = document.getElementById("constelacao");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pontos = [
+    {x: 200, y: 300}, {x: 200, y: 500}, {x: 300, y: 500},
+    {x: 350, y: 300}, {x: 350, y: 450}, {x: 420, y: 520}, {x: 490, y: 450}, {x: 490, y: 300},
+    {x: 550, y: 500}, {x: 600, y: 300}, {x: 650, y: 500},
+    {x: 575, y: 400}, {x: 625, y: 400}
+  ];
+
+  let i = 0;
+
+  function animar() {
+    if (i < pontos.length) {
+      let p = pontos[i];
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = "white";
+      ctx.fill();
+
+      if (i > 0) {
+        let prev = pontos[i - 1];
+        ctx.beginPath();
+        ctx.moveTo(prev.x, prev.y);
+        ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = "rgba(255,255,255,0.4)";
+        ctx.stroke();
+      }
+
+      i++;
+      setTimeout(animar, 120);
+    }
+  }
+
+  animar();
+}
+</script>
+
+</body>
+</html>
